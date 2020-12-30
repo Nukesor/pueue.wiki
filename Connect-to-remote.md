@@ -26,8 +26,8 @@ This will then be used for any TCP communication.
 2. Set your `host` and `port` values on both daemon and client.
 3. Restart/start `pueued`
 4. Copy the server's `daemon.cert` to the client machine
-5. Copy the server's `sharted_secret` to the client machine
-6. Update the `daemon_cert` and `sharted_secret_path` to point to those files.
+5. Copy the server's `shared_secret` to the client machine
+6. Update the `daemon_cert` and `shared_secret_path` to point to those files.
 
 The `pueue` client will only connect to a `pueued` daemon, which serves the known certificate.
 That's why your client configuration must point to a copy of your server's `daemon.cert`.
