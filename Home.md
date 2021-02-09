@@ -7,6 +7,7 @@ Check out the different sections:
 
 - [Get started](https://github.com/Nukesor/pueue/wiki/Get-started)
 - [Configuration](https://github.com/Nukesor/pueue/wiki/Configuration)
+- [Common Pitfalls and Debugging](https://github.com/Nukesor/pueue/wiki/Common-Pitfalls-and-Debugging)
 - [Groups](https://github.com/Nukesor/pueue/wiki/Groups)
 - [Connect to remote](https://github.com/Nukesor/pueue/wiki/Connect-to-remote)
 - [Miscellaneous](https://github.com/Nukesor/pueue/wiki/Miscellaneous)
