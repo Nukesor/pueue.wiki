@@ -6,13 +6,8 @@
     * [Parallel tasks](#parallel-tasks)
     * [Pause, resume and start tasks](#pause-resume-and-start-tasks)
     * [Manipulate multiple tasks at once](#manipulate-multiple-tasks-at-once)
-    * [Dependencies, delays, immediate](#dependencies-delays-immediate)
-- [Common pitfalls](#common-pitfalls-and-debugging)
-    * [A command does not behave like expected](#a-command-does-not-behave-like-expected)
-    * [The command formatting seems to be broken](#the-command-formatting-seems-to-be-broken)
-    * [A process waits for input](#a-process-waits-for-input)
-    * [My shell aliases do not work](#my-shell-aliases-do-not-work)
-    * [Display not found](#display-not-found)
+    * [Dependencies](#dependencies)
+    * [Delays and immediate](#delays-and-immediate)
 
 
 ## Start the Daemon
