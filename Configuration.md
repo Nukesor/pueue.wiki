@@ -50,6 +50,7 @@ daemon:
 - `read_local_logs` If the client runs on the same machine as the daemon, logs don't have to be sent via the socket. Instead they can be read directly from the disk.
 - `show_confirmation_questions` The client will print warnings that require confirmation for different critical commands.
 - `show_expanded_aliases` Determines, whether the original command or the command after expanding any aliases in the `pueue_aliases` file will be shown when calling `pueue status`.
+- `dark_mode` Switch to dark colors instead of standard colors in the command output. This option can be helpful in non-standard terminal themes.
 - `max_status_height` [int|null] If a number X is given, all table rows in the `status` subcommand, which have more than X lines will be truncated.
 
 ### Daemon
