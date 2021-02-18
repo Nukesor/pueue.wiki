@@ -54,7 +54,7 @@ For instance, `pueue add ls /tmp/long\ path` will result in the execution of `sh
 There are two different approaches to solve this problem: 
 
 1. Surrounding the command with quotes, e.g. `pueue add "ls /tmp/long\ path"`
-    This is the safest approach, since it simply passes the command to the shell, without resolving any escaped strings. \
+    This is the safest approach, since it simply passes the command to the shell, without resolving any escaped strings.
 2. Use the `--escape` flag, which automatically escapes the command, e.g. `pueue add --escape ls /tmp/long\ path`
     However, this also escapes shell specific operators such as `&&` or `&>` and thereby breaks them.
 
