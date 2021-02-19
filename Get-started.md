@@ -38,27 +38,17 @@ systemctl --user enable pueued.service
 
 ### Adding commands
 
-To add a command just write: `pueue add sleep 60`\
-If you want to add flags to the command, you can either:
+To add a simple command just write: `pueue add sleep 60`.
 
-- add `--` => `pueue add -- ls -al`
-- Pass the command as a string `pueue add 'ls -al'`
+If you want to add flags to the command, pass them behind a double dash `--`:\
+`pueue add -- ls -al /tmp/no_spaces_allowed`
 
-The command will then be added and scheduled for execution, as if you executed it right now and then.
-For normal operation it's recommended to add an alias to your shell's rc.\
-E.g.: `alias pad='pueue add --'`
+If your command contains character that need escaping, surround the whole command with a string: \
+`pueue add 'ls -al /tmp/dir\ with\ spaces/'`
 
-You also have to pay attention, whether case your command contains escaped characters.
-For instance, `pueue add ls /tmp/long\ path` will result in the execution of `sh -c ls /tmp/long path`, which will result in `/tmp/long` and `path` being interpreted as two different parameters.
+For more information, please read the [shell escaping](#shell-escaping) section.
 
-There are two different approaches to solve this problem: 
-
-1. Surrounding the command with quotes, e.g. `pueue add "ls /tmp/long\ path"`
-    This is the safest approach, since it simply passes the command to the shell, without resolving any escaped strings.
-2. Use the `--escape` flag, which automatically escapes the command, e.g. `pueue add --escape ls /tmp/long\ path`
-    However, this also escapes shell specific operators such as `&&` or `&>` and thereby breaks them.
-
-If you're having trouble with anything, please take a look at the [common pitfalls](https://github.com/Nukesor/pueue/wiki/Common-Pitfalls-and-Debugging) page.
+If you're having trouble with something else, please take a look at the [common pitfalls](https://github.com/Nukesor/pueue/wiki/Common-Pitfalls-and-Debugging) page.
 
 ### See what's going on
 
@@ -109,7 +99,6 @@ Instead, one can now go ahead, debug/fix the failed task and `restart` it with t
 
 Any dependency handling will then continue as expected without breaking the whole dependency chain.
 
-
 ### Delays and immediate
 
 There are multiple other ways to specify when a command should be executed.
@@ -119,3 +108,37 @@ As an example, you can:
 
 - Set a delay. The task will be scheduled after e.g. 5 hours.
 - force a start. The task will be started immediately.
+
+### Shell Escaping
+
+Let's take this example: `pueue add -- echo "&& rm /tmp"` \
+It might seem a little unintuitive at first, but this task will try to delete `/tmp`.
+
+Pueue sees these parameters as two distinct strings [`echo`, `&& rm /tmp`]. \
+Pay attention on the fact that the quotes around the ``&& rm /tmp` part didn't get passed through.
+This is due to the way the shell parses given parameters and the way these are passed through to the called process.
+
+Let's take a look at another example: `pueue add ls /tmp/Hello\ World.txt`. \
+Pueue will see those parameters like this: [`ls`, `/tmp/Hello World.txt`].
+As you can see, the shell escape character `\` has been removed!
+
+The shell removes all shell specific characters before the command line arguments are passed to the called program!
+Under normal circumstances this is exactly what you would want, but not in the case of Pueue. \
+Pueue takes the given command and places it in a `sh -c '$command'` call.
+However, since some critical information may have been lost, such as the `\` and `"` characters, commands may no longer work or misbehave.
+
+`echo "&& rm /tmp"` becomes `sh -c 'echo && rm /tmp`. \
+`ls /tmp/Hello\ World.txt` becomes `sh -c 'ls /tmp/Hello World.txt`, which then looks for `/tmp/Hello` and the file `World.md`. \
+
+The safest way to prevent any of this, is to surround the command with quotes!
+That way no shell specific syntax is removed and everything will be perfectly preserved. \
+In our example, this would look like this: \
+`pueue add 'echo "&& rm /tmp"'` \
+`pueue add 'ls /tmp/Hello\ World.md'`
+
+
+PS:
+
+There's also the special `--escape` flag, but this is mainly for scripting.
+A side-effect is, that it disables any shell specific syntax, such as `&&` or `&>`. \
+It is not adivsed to use it unless you know what you're doing.
