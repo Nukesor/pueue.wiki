@@ -115,11 +115,11 @@ Let's take this example: `pueue add -- echo "&& rm /tmp"` \
 It might seem a little unintuitive at first, but this task will try to delete `/tmp`.
 
 Pueue sees these parameters as two distinct strings [`echo`, `&& rm /tmp`]. \
-Pay attention on the fact that the quotes around the ``&& rm /tmp` part didn't get passed through.
+Pay attention on the fact that the quotes around the `&& rm /tmp` part didn't get passed through.
 This is due to the way the shell parses given parameters and the way these are passed through to the called process.
 
 Let's take a look at another example: `pueue add ls /tmp/Hello\ World.txt`. \
-Pueue will see those parameters like this: [`ls`, `/tmp/Hello World.txt`].
+Pueue will see those parameters like this: [`ls`, `/tmp/Hello World.txt`]. \
 As you can see, the shell escape character `\` has been removed!
 
 The shell removes all shell specific characters before the command line arguments are passed to the called program!
