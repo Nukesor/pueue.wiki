@@ -26,13 +26,14 @@ The daemon can always be shut down using the client command `pueue shutdown`.
 
 ### Systemd
 
-If you use Systemd and don't install Pueue with a package manager, place `pueued.service` in `/etc/systemd/user/`.  
-Afterward, every user can start/enable their own session with:
+Systemd user services allow every user to start/enable their own session with:
 
 ```bash
 systemctl --user start pueued.service
 systemctl --user enable pueued.service
 ```
+
+If don't install Pueue with a package manager, place `pueued.service` in `/etc/systemd/user/` and run `systemctl --user daemon-reload`.
 
 ## How to use the client
 
