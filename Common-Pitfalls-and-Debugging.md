@@ -43,8 +43,7 @@ pueue send "y
 "
 ```
 
-However, this can often be avoided by adding something like a `--yes` flag to the command with.
-Given that the called command provides this flag.
+However, this can sometimes be avoided by adding something like a `--yes` flag to the command, given that such a flag is available.
 
 ### My shell aliases don't work
 
