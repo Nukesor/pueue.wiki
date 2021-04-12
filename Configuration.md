@@ -1,7 +1,7 @@
 The default configuration file of Pueue is located in these directories:
 
-- Linux: `$HOME/.config/pueue/pueue.yml`.
-- MacOs: `$HOME/Library/Preferences/pueue/pueue.yml`
+- Linux: `~/.config/pueue/pueue.yml`.
+- MacOs: `~/Library/Preferences/pueue/pueue.yml`
 - Windows: `%APPDATA%\Local\pueue`
 
 A default configuration file will be generated after starting `pueued` for the first time.
@@ -10,14 +10,14 @@ You can also force pueue to use a specific configuration file with the `-c` flag
 ```yaml
 ---
 shared:
-  pueue_directory: /home/$USER/.local/share/pueue
+  pueue_directory: /home/user/.local/share/pueue
   use_unix_sockets: true
-  unix_sockets_path: /home/$USER/.local/share/pueue/pueue_$USER.socket
+  unix_sockets_path: /home/user/.local/share/pueue/pueue_user.socket
   host: "localhost"
   port: "6924"
-  daemon_cert: /home/$USER/.local/share/pueue/certs/daemon.cert
-  daemon_key: /home/$USER/.local/share/pueue/certs/daemon.key
-  shared_secret_path: /home/$USER/.local/share/pueue/shared_secret
+  daemon_cert: /home/user/.local/share/pueue/certs/daemon.cert
+  daemon_key: /home/user/.local/share/pueue/certs/daemon.key
+  shared_secret_path: /home/user/.local/share/pueue/shared_secret
 
 client:
   read_local_logs: true
