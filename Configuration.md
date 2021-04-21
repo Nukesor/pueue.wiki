@@ -10,14 +10,14 @@ You can also force pueue to use a specific configuration file with the `-c` flag
 ```yaml
 ---
 shared:
-  pueue_directory: /home/user/.local/share/pueue
+  pueue_directory: /home/your_user/.local/share/pueue
   use_unix_sockets: true
-  unix_sockets_path: /home/user/.local/share/pueue/pueue_user.socket
+  unix_sockets_path: /home/your_user/.local/share/pueue/pueue_user.socket
   host: "localhost"
   port: "6924"
-  daemon_cert: /home/user/.local/share/pueue/certs/daemon.cert
-  daemon_key: /home/user/.local/share/pueue/certs/daemon.key
-  shared_secret_path: /home/user/.local/share/pueue/shared_secret
+  daemon_cert: /home/your_user/.local/share/pueue/certs/daemon.cert
+  daemon_key: /home/your_user/.local/share/pueue/certs/daemon.key
+  shared_secret_path: /home/your_user/.local/share/pueue/shared_secret
 
 client:
   read_local_logs: true
