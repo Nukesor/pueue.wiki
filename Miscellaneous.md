@@ -33,6 +33,8 @@ These are the available variables that can be used to create a command:
 - `{{ result }}` (Success, Killed, etc.)
 - `{{ exit_code }}` The shell exit code (0-255, can be `None` for killed/unspawned processes)
 - `{{ group }}`
+- `{{ stdout }}` The last few lines of process output. 10 by default, configurable in `pueue.yml`
+- `{{ stderr }}` The last few lines of process error output. 10 by default, configurable in `pueue.yml`
 - `{{ start }}` (times are UNIX timestamps or empty)
 - `{{ end }}`
 - `{{ enqueue }}`
