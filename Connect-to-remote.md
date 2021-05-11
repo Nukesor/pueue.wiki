@@ -7,27 +7,27 @@ If that's not safe enough for your use-case, you can always listen on unix-socke
 
 - You have to set `read_local_logs` config to `false` in the client config.
     Otherwise `follow` and `log` won't work.
-- You have to set the secret of your client configuration to the same of the remote daemon.
+- You have to use the same secret file for your client and the remote daemon.
 
 **Tips:**
 
 - It's nice to use a separate configuration file for this.
     The file can be set via the `-c` flag.
     You should also consider creating an shell alias for this.
-- You can create a systemd job, whose job is to open the ssh connection and to reconnect, whenever the connection goes away.
+- If you decide to use SSH port-forwarding, you can create a systemd job whose job is to open the ssh connection and to reconnect, whenever the connection goes away.
 
 
 ## Remote via TCP and TLS
 
-Pueue creates a self-signed TLS certificate at startup.
-This will then be used for any TCP communication.
+Pueue creates a self-signed TLS certificate at startup. This will then be used for any TCP communication. \
+The client will also use the `daemon_cert`, to verify the identity of the daemon. Make sure to copy the cert file to your client.
 
 1. Set `use_unix_socket` to `false`.
 2. Set your `host` and `port` values on both daemon and client.
 3. Restart/start `pueued`
 4. Copy the server's `daemon.cert` to the client machine
 5. Copy the server's `shared_secret` to the client machine
-6. Update the `daemon_cert` and `shared_secret_path` to point to those files.
+6. If you moved those files to non-default locations, update the `daemon_cert` and `shared_secret_path` config paths.
 
 The `pueue` client will only connect to a `pueued` daemon, which serves the known certificate.
 That's why your client configuration must point to a copy of your server's `daemon.cert`.
