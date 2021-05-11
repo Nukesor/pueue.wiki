@@ -23,13 +23,15 @@ client:
   read_local_logs: true
   show_confirmation_questions: false
   show_expanded_aliases: false
+  dark_mode: false
   max_status_height: null
 
 daemon:
   default_parallel_tasks: 1
-  pause_all_on_failure: false
   pause_group_on_failure: false
+  pause_all_on_failure: false
   callback: ""Task {{ id }}\nCommand: {{ command }}\nPath: {{ path }}\nFinished with status '{{ result }}'\""
+  callback_log_lines: 10
   groups:
     default: 1
 ```
@@ -58,5 +60,6 @@ daemon:
 - `default_parallel_tasks` Determines how many tasks should be processed concurrently.
 - `pause_on_failure` If set to `true`, the daemon stops starting new task as soon as a single task fails. Already running tasks will continue.
 - `callback` The command that will be called after a task finishes. Can be parameterized
+- `callback_log_lines` The amount of stdout/stderr lines that are available in the callback. 
 - `groups` This is a list of the groups with their amount of allowed parallel tasks.
     It's advised to not manipulate this manually, but rather use the `group` subcommand to create and remove groups and the `parallel` subcommand to change any parallelism settings.
