@@ -116,12 +116,12 @@ As an example, you can:
 Let's take this example: `pueue add -- echo "&& rm /tmp"` \
 It might seem a little unintuitive at first, but this task will try to delete `/tmp`.
 
-Pueue sees these parameters as two distinct strings [`echo`, `&& rm /tmp`]. \
+Pueue sees these parameters as two distinct strings `['echo', '&& rm /tmp']`. \
 Pay attention on the fact that the quotes around the `&& rm /tmp` part didn't get passed through.
-This is due to the way the shell parses given parameters and the way these are passed through to the called process.
+This is due to the way shells parse parameters and the way parameters are passed through to a called process.
 
 Let's take a look at another example: `pueue add ls /tmp/Hello\ World.txt`. \
-Pueue will see those parameters like this: [`ls`, `/tmp/Hello World.txt`]. \
+Pueue will see those parameters like this: `['ls', '/tmp/Hello World.txt']`. \
 As you can see, the shell escape character `\` has been removed!
 
 The shell removes all shell specific characters before the command line arguments are passed to the called program!
@@ -129,8 +129,8 @@ Under normal circumstances this is exactly what you would want, but not in the c
 Pueue takes the given command and places it in a `sh -c '$command'` call.
 However, since some critical information may have been lost, such as the `\` and `"` characters, commands may no longer work or misbehave.
 
-`echo "&& rm /tmp"` becomes `sh -c 'echo && rm /tmp`. \
-`ls /tmp/Hello\ World.txt` becomes `sh -c 'ls /tmp/Hello World.txt`, which then looks for `/tmp/Hello` and the file `World.md`. \
+`echo "&& rm /tmp"` becomes `sh -c 'echo && rm /tmp'`. \
+`ls /tmp/Hello\ World.txt` becomes `sh -c 'ls /tmp/Hello World.txt'`, which then looks for `/tmp/Hello` and the file `World.md`.
 
 The safest way to prevent any of this, is to surround the command with quotes!
 That way no shell specific syntax is removed and everything will be perfectly preserved. \
