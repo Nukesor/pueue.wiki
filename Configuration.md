@@ -20,6 +20,7 @@ shared:
   shared_secret_path: /home/your_user/.local/share/pueue/shared_secret
 
 client:
+  restart_in_place: false
   read_local_logs: true
   show_confirmation_questions: false
   show_expanded_aliases: false
@@ -51,6 +52,7 @@ daemon:
 
 ### Client
 
+- `restart_in_place` If this is se to true, tasks will always be restarted in place instead of creating a new identical task.
 - `read_local_logs` If the client runs on the same machine as the daemon, logs don't have to be sent via the socket. Instead they can be read directly from the disk.
 - `show_confirmation_questions` The client will print warnings that require confirmation for different critical commands.
 - `show_expanded_aliases` Determines, whether the original command or the command after expanding any aliases in the `pueue_aliases` file will be shown when calling `pueue status`.
