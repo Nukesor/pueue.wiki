@@ -12,6 +12,7 @@
 - [Good to know](#good-to-know)
     * [Shell Escaping](#shell-escaping)
     * [Environment-Variables](#environment-variables)
+    * [Load Balancing](#load-balancing)
 
 
 ## Start the Daemon
