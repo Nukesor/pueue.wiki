@@ -3,11 +3,15 @@
 - [How to use the client](#how-to-use-the-client)
     * [Adding commands](#adding-commands)
     * [See what's going on](#see-whats-going-on)
+- [Controlling Tasks](#controlling-tasks)
     * [Parallel tasks](#parallel-tasks)
     * [Pause, resume and start tasks](#pause-resume-and-start-tasks)
     * [Manipulate multiple tasks at once](#manipulate-multiple-tasks-at-once)
     * [Dependencies](#dependencies)
     * [Delays and immediate](#delays-and-immediate)
+- [Good to know](#good-to-know)
+    * [Shell Escaping](#shell-escaping)
+    * [Environment-Variables](#environment-variables)
 
 
 ## Start the Daemon
@@ -59,12 +63,7 @@ To look at the current output of a command use `pueue log` or `pueue log $task_i
 If you want to follow the output of a running command use `pueue follow $task_id`.
 To follow stderr, use the `-e` flag.
 
-### Parallel tasks
-
-By default, pueue only executes a single task at a time.
-This can be changed in the configuration file, but also on-demand during runtime.
-Just use the `parallel` subcommand, e.g. `pueue parallel 3`.
-Now there'll always be up to three tasks running in parallel.
+## Controlling tasks
 
 ### Pause, resume and start tasks
 
@@ -88,6 +87,14 @@ For instance, you can look at specific logs like this:\
 
 This also works with your shell's range parameter, e.g. `pueue log {0..3} 15 19`.
 
+### Parallel tasks
+
+By default, pueue only executes a single task at a time.
+This can be changed in the configuration file, but also on-demand during runtime.
+Just use the `parallel` subcommand, e.g. `pueue parallel 3`.
+Now there'll always be up to three tasks running in parallel.
+
+
 ### Dependencies
 
 Pueue allows to specify dependencies for tasks.
@@ -110,6 +117,8 @@ As an example, you can:
 
 - Set a delay. The task will be scheduled after e.g. 5 hours.
 - force a start. The task will be started immediately.
+
+## Good to know
 
 ### Shell Escaping
 
@@ -139,8 +148,43 @@ In our example, this would look like this: \
 `pueue add 'ls /tmp/Hello\ World.md'`
 
 
-PS:
-
 There's also the special `--escape` flag, but this is mainly for scripting.
 A side-effect is, that it disables any shell specific syntax, such as `&&` or `&>`. \
-It is not adivsed to use it unless you know what you're doing.
+It is not advised to use it unless you know what you're doing.
+
+
+### Environment variables
+
+Pueue preserves the current environment variables when calling `pueue add -- some_task```.
+This ensures, that the command behaves as close as possible to executing it in the shell right now and then.
+
+### Load Balancing
+
+Pueue doesn't do any real load-balancing itself, but Pueue has an internal representation of worker pools. \
+This representation is leaked to the called commands via two environment variables:
+
+- `$PUEUE_WORKER_ID` - The current "worker" this task is assigned to.
+    There'll never be two concurrent tasks with the same `$PUEUE_WORKER_ID` in the same group.
+- `$PUEUE_GROUP` - The name of the group, the task is currently in.
+
+Pueue doesn't have any real worker pools per se, but introduced this concept to allows users to map Pueue's internal group and "pool" representation to external resources:
+
+```
+pueue group -a cluster_1
+pueue group -a cluster_2
+
+pueue parallel 2 -g cluster_1
+pueue parallel 1 -g cluster_2
+
+pueue add -g cluster1 -- './run_on_gpu_pool experiment1 --gpu $PUEUE_WORKER_ID --cluster $PUEUE_GROUP'
+pueue add -g cluster1 -- './run_on_gpu_pool experiment2 --gpu $PUEUE_WORKER_ID --cluster $PUEUE_GROUP'
+pueue add -g cluster2 -- './run_on_gpu_pool experiment3 --gpu $PUEUE_WORKER_ID --cluster $PUEUE_GROUP'
+pueue add -g cluster2 -- './run_on_gpu_pool experiment4 --gpu $PUEUE_WORKER_ID --cluster $PUEUE_GROUP'
+```
+
+This will create two groups with two worker pools.
+
+- `experiment1` will be called with `$PUEUE_WORKER_ID=0` and `$PUEUE_GROUP=cluster_1`
+- `experiment2` will be called with `$PUEUE_WORKER_ID=1` and `$PUEUE_GROUP=cluster_1`
+- `experiment3` will be called with `$PUEUE_WORKER_ID=0` and `$PUEUE_GROUP=cluster_2`
+- `experiment4` will be called with `$PUEUE_WORKER_ID=0` and `$PUEUE_GROUP=cluster_2` after `experiment3` finished.
