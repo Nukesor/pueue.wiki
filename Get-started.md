@@ -38,7 +38,7 @@ systemctl --user start pueued.service
 systemctl --user enable pueued.service
 ```
 
-If don't install Pueue with a package manager, place `pueued.service` in `/etc/systemd/user/`. \
+If don't install Pueue with a package manager, place `pueued.service` in `/etc/systemd/user/` or `~/.config/systemd/user`. \
 Remember to run `systemctl --user daemon-reload` afterwards.
 
 ## How to use the client
