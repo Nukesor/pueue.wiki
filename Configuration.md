@@ -12,7 +12,7 @@ You can also force pueue to use a specific configuration file with the `-c` flag
 shared:
   pueue_directory: /home/your_user/.local/share/pueue
   use_unix_sockets: true
-  unix_sockets_path: /home/your_user/.local/share/pueue/pueue_user.socket
+  unix_socket_path: /home/your_user/.local/share/pueue/pueue_user.socket
   host: "localhost"
   port: "6924"
   daemon_cert: /home/your_user/.local/share/pueue/certs/daemon.cert
