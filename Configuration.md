@@ -67,7 +67,8 @@ daemon:
 ### Daemon
 
 - `default_parallel_tasks` Determines how many tasks should be processed concurrently.
-- `pause_on_failure` If set to `true`, the daemon stops starting new task as soon as a single task fails. Already running tasks will continue.
+- `pause_group_on_failure` If set to `true`, on task failure, the daemon pauses queued tasks in the same group as the failed task. Already running tasks will continue.
+- `pause_all_on_failure` If set to `true`, on task failure, the daemon pauses all queued tasks in all groups. Already running tasks will continue.
 - `callback` The command that will be called after a task finishes. Can be parameterized
 - `callback_log_lines` The amount of stdout/stderr lines that are available in the callback. 
 - `groups` This is a list of the groups with their amount of allowed parallel tasks.
