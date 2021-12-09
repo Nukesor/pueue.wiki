@@ -11,7 +11,7 @@ You can also force pueue to use a specific configuration file with the `-c` flag
 ---
 shared:
   pueue_directory: /home/your_user/.local/share/pueue
-  use_unix_sockets: true
+  use_unix_socket: true
   unix_socket_path: /home/your_user/.local/share/pueue/pueue_user.socket
   host: "localhost"
   port: "6924"
@@ -42,7 +42,7 @@ daemon:
 ### Shared
 
 - `pueue_directory` The location Pueue uses for its intermediate files and logs.
-- `use_unix_sockets` (Unix only) Whether the daemon should listen on a Unix- or a TCP-socket.
+- `use_unix_socket` (Unix only) Whether the daemon should listen on a Unix- or a TCP-socket.
 - `unix_socket_path` (Unix only) The path the unix socket is located at.
 - `host` The host the daemon listens on and the client connects to. Only used when in TCP mode.
 - `port` The port the daemon listens on and the client connects to. Only used when in TCP mode.
