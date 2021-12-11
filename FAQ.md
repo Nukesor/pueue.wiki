@@ -1,4 +1,4 @@
-#### Why should I use it
+## Why should I use it
 
 Consider this scenario: You have to unpack large amounts of data into various directories.
 Usually, something like this ends with 10+ open terminals/tmux sessions and an over-challenged hard drive.
