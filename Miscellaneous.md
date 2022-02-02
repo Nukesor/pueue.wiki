@@ -33,8 +33,7 @@ These are the available variables that can be used to create a command:
 - `{{ result }}` (Success, Killed, etc.)
 - `{{ exit_code }}` The shell exit code (0-255, can be `None` for killed/unspawned processes)
 - `{{ group }}`
-- `{{ stdout }}` The last few lines of process output. 10 by default, configurable in `pueue.yml`
-- `{{ stderr }}` The last few lines of process error output. 10 by default, configurable in `pueue.yml`
+- `{{ output }}` The last few lines of process output. 10 by default, configurable in `pueue.yml`
 - `{{ start }}` (times are UNIX timestamps or empty)
 - `{{ end }}`
 - `{{ enqueue }}`
@@ -84,6 +83,16 @@ A sleep in scripts will probably become irrelevant, as soon as this bug in rust-
 
 The Pueue client `status` and `log` commands support JSON output with the `-j` flag.
 This can also be used to easily incorporate it into window manager bars, such as i3bar.
+
+#### Filtering `pueue status`
+
+It's possible to filter the `pueue status` output by filtering the json output with external tools and piping it back into `pueue format-status`
+
+The most simple example would be something like this:
+
+```sh
+pueue status --json | jq -c '.tasks' | pueue format-status
+```
 
 ### Interactive fuzzy-finder
 

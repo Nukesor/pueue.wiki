@@ -59,7 +59,7 @@ If you're having trouble with something else, please take a look at the [common 
 
 ### See what's going on
 
-To get the status of currently running commands, just type `pueue status`.\
+To get the status of currently running commands, just type `pueue status` or `pueue` as a shortcut.\
 To look at the current output of a command use `pueue log` or `pueue log $task_id`.\
 If you want to follow the output of a running command use `pueue follow $task_id`.
 To follow stderr, use the `-e` flag.

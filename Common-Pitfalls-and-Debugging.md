@@ -9,7 +9,7 @@ If this fails, it's not a problem with Pueue, but the command or the shell's fea
 Some examples of what can go wrong:
 
 - A single `&` somewhere in your command detaches the process, causing the Pueue task to finish immediately.
-- The system shell in Ubuntu 18.04, doesn't support the `&>` parameter, which is interpreted as `&` and detaches processes. Use `2>&1` instead.
+- The system shell in Ubuntu 18.04 doesn't support the `&>` parameter, which is interpreted as `&` and detaches processes. Use `2>&1` instead.
 
 
 #### Second step
@@ -18,7 +18,6 @@ Look at the process output:
 
 This can be done via `pueue log $task_id`.
 You can also get a live view of the output with `pueue follow $task_id`.
-Add the `-e` flag, if you want to see the error output.
 
 ### The command formatting seems to be broken
 

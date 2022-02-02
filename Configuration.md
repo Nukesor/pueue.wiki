@@ -1,23 +1,26 @@
-The default configuration file of Pueue is located in these directories:
+The default configuration file of Pueue is located in one of these directories respectively:
 
-- Linux: `~/.config/pueue/pueue.yml`.
+- Linux: `$XDG_CONFIG_HOME/pueue/pueue.yml` or `~/.config/pueue/pueue.yml`.
 - MacOs: `~/Library/Preferences/pueue/pueue.yml`
 - Windows: `%APPDATA%\Local\pueue`
 
-A default configuration file will be generated after starting `pueued` for the first time.
+A default configuration file will be generated when starting `pueued` for the first time.
 You can also force pueue to use a specific configuration file with the `-c` flag for both the daemon and the client.
+
+Most config values can just be ommited and Pueue will pick the default value.
 
 ```yaml
 ---
 shared:
-  pueue_directory: /home/your_user/.local/share/pueue
+  pueue_directory: ~/.local/share/pueue
   use_unix_socket: true
-  unix_socket_path: /home/your_user/.local/share/pueue/pueue_user.socket
+  runtime_directory: null
+  unix_socket_path: ~/.local/share/pueue/pueue_your_user.socket
   host: "localhost"
   port: "6924"
-  daemon_cert: /home/your_user/.local/share/pueue/certs/daemon.cert
-  daemon_key: /home/your_user/.local/share/pueue/certs/daemon.key
-  shared_secret_path: /home/your_user/.local/share/pueue/shared_secret
+  daemon_cert: ~/.local/share/pueue/certs/daemon.cert
+  daemon_key: ~/.local/share/pueue/certs/daemon.key
+  shared_secret_path: ~/.local/share/pueue/shared_secret
 
 client:
   restart_in_place: false
@@ -41,9 +44,10 @@ daemon:
 
 ### Shared
 
-- `pueue_directory` The location Pueue uses for its intermediate files and logs.
+- `pueue_directory` The location Pueue uses for its intermediate files and logs, uses `$XDG_DATA_HOME/pueue` if not specified.
+- `runtime_directory` The location for runtime variables. Defaults to `pueue_directory` or `$XDG_RUNTIME_DIR`.
 - `use_unix_socket` (Unix only) Whether the daemon should listen on a Unix- or a TCP-socket.
-- `unix_socket_path` (Unix only) The path the unix socket is located at.
+- `unix_socket_path` (Unix only) The path the unix socket is located at. Defaults to `runtime_directory/pueue_$USER.socket`.
 - `host` The host the daemon listens on and the client connects to. Only used when in TCP mode.
 - `port` The port the daemon listens on and the client connects to. Only used when in TCP mode.
 - `daemon_cert` The TLS certificate used for encrypting any TCP traffic.
@@ -66,10 +70,41 @@ daemon:
 
 ### Daemon
 
-- `default_parallel_tasks` Determines how many tasks should be processed concurrently.
 - `pause_group_on_failure` If set to `true`, on task failure, the daemon pauses queued tasks in the same group as the failed task. Already running tasks will continue.
 - `pause_all_on_failure` If set to `true`, on task failure, the daemon pauses all queued tasks in all groups. Already running tasks will continue.
 - `callback` The command that will be called after a task finishes. Can be parameterized
 - `callback_log_lines` The amount of stdout/stderr lines that are available in the callback. 
 - `groups` This is a list of the groups with their amount of allowed parallel tasks.
     It's advised to not manipulate this manually, but rather use the `group` subcommand to create and remove groups and the `parallel` subcommand to change any parallelism settings.
+
+
+### Profiles
+
+It's possible to have multiple configuration profiles in the same configuration file.
+
+The profile is then selected via the commandline: `pueue --profile remote status`
+
+An example for such a config might look like this:
+
+---
+shared:
+  use_unix_socket: true
+  host: 127.0.0.1
+  port: "6924"
+client:
+  restart_in_place: true
+  read_local_logs: true
+  max_status_lines: 10
+daemon:
+  pause_group_on_failure: false
+  pause_all_on_failure: false
+profiles:
+profiles:
+  remote:
+    shared:
+      use_unix_socket: false
+      host: some.remote_host.com
+      port: "6924"
+      daemon_cert: ~/.local/share/pueue/certs/remote_daemon.cert
+      shared_secret_path: ~/.local/share/pueue/remote_shared_secret
+```
