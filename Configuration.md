@@ -86,6 +86,7 @@ The profile is then selected via the commandline: `pueue --profile remote status
 
 An example for such a config might look like this:
 
+```yaml
 ---
 shared:
   use_unix_socket: true
