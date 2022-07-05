@@ -36,7 +36,6 @@ These are the available variables that can be used to create a command:
 - `{{ output }}` The last few lines of process output. 10 by default, configurable in `pueue.yml`
 - `{{ start }}` (times are UNIX timestamps or empty)
 - `{{ end }}`
-- `{{ enqueue }}`
 
 Example callback:
 
@@ -53,7 +52,7 @@ callback: "osascript -e 'display notification \"Finished with status {{ result }
 Depending on how complex your callback becomes it might make sense to put into an external file:
 
 ```yaml
-callback: '/path/to/callback "{{id}}" "{{command}}" "{{path}}" "{{result}}" "{{group}}" "{{start}}" "{{end}}" "{{enqueue}}"'
+callback: '/path/to/callback "{{id}}" "{{command}}" "{{path}}" "{{result}}" "{{group}}" "{{start}}" "{{end}}"'
 ```
 
 Make sure to restart the daemon after you make changes to `pueue.yml`.
