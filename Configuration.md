@@ -2,7 +2,7 @@ The default configuration file of Pueue is located in one of these directories r
 
 - Linux: `$XDG_CONFIG_HOME/pueue/pueue.yml` or `~/.config/pueue/pueue.yml`.
 - MacOs: `~/Library/Application Support/pueue/pueue.yml`
-- Windows: `%APPDATA%\Local\pueue\pueue.yml`
+- Windows: `%LOCALAPPDATA%\pueue\pueue.yml`
 
 A default configuration file will be generated when starting `pueued` for the first time.
 You can also force pueue to use a specific configuration file with the `-c` flag for both the daemon and the client.
