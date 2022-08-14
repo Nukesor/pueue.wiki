@@ -94,129 +94,38 @@ pueue status --json | jq -c '.tasks' | pueue format-status
 ```
 
 ### Interactive fuzzy-finder
+![pueue](https://user-images.githubusercontent.com/7953703/184538513-a647271f-2909-4d17-b56e-7bce4eb22470.png)
 
-![2021-04-23T00:16:44,711151768+01:00](https://user-images.githubusercontent.com/18732253/115796237-0900e000-a3c1-11eb-8dd5-36f6adf2017b.png)
+These scripts provide interactivity, fuzzy-finding and live-logging facilities to `pueue` using [`jq`](https://github.com/stedolan/jq), [`fzf`](https://github.com/junegunn/fzf) and [`bat`](https://github.com/sharkdp/bat). It's assumed that these dependencies are installed, and that a POSIX shell is being used (`dash`, `bash`, `zsh`, etc.).
 
-These scripts provide interactivity, fuzzy-finding and live-logging facilities to `pueue` using [`jq`](https://github.com/stedolan/jq), [`skim`](https://github.com/lotabout/skim) and `tr` (from [GNU coreutils](https://www.gnu.org/software/coreutils/)). It's assumed that these dependencies are installed, and that a POSIX shell is being used (`dash`, `bash`, `zsh`, etc.).
-
-To install, save the following functions in a script sourced by your shell, such as `~/.profile`, `~/.bash_profile`, `~/.login`, etc.:
-
-```shell
-format_lines() {
-	lines="${1}" ;
-	delimiter="${2}" ;
-	formatter="${3}" ;
-	line_count="$(printf "%s\n" "${lines}" | wc -l)" ;
-	counter=1 ;
-	accumulator="" ;
-	printf "%s\n" "${lines}" | while read -r line ; do
-		accumulator="${accumulator:+${accumulator}${delimiter}}$($formatter "${line}")" ;
-		if test "${counter}" -eq "${line_count}" ; then
-			printf "%s" "${accumulator}" ;
-		else
-			counter=$((counter + 1)) ;
-		fi ;
-	done ;
-}
-
-identity() {
-	printf "%s" "${1}" ;
-}
-
-pw() {
-	format_ids() {
-		printf "%s" "${1%%,*}" ;
-	}
-
-	print_ids() {
-		format_lines "${1}" " " format_ids ;
-	}
-
-	format_jq_properties_output() {
-		printf "'\\(.%s)'" "${1}" ;
-	}
-
-	generate_jq_properties_output() {
-		format_lines "${1}" "," format_jq_properties_output ;
-	}
-
-	generate_header() {
-		printf "(id,%s)" "$(format_lines "${1}" "," identity)" ;
-	}
-
-	offer_options() {
-		tasks="${1}" ;
-		extra_properties="${2}" ;
-		header="Select processes $(generate_header "${extra_properties}"):
-" ;
-		if ! test -z "${3+x}" ; then
-			shift ;
-			shift ;
-			command="Command: pueue ${*}
-" ;
-			header="${command}${header}" ;
-		fi ;
-		# `\(.id)` has to be first and is expected by `format_ids()` and `pueue_log` to be preceded by a comma.
-		printf "%s" "${tasks}" | jq -r ".[] | \"\(.id),$(generate_jq_properties_output "${extra_properties}")\"" | sk --header "${header}" -m --preview="pueue_log {}" ;
-	}
-
-	print_selected() {
-		extra_properties="${1}" ;
-		tasks="${2}" ;
-		selected_ids="${3}" ;
-		with_commas="$(printf "%s" "${selected_ids}" | tr ' ' ',')" ;
-		printf "%s" "${tasks}" | jq -r ".[] | select(.id == (${with_commas})) | \"\(.id),$(generate_jq_properties_output "${extra_properties}")\"" ;
-	}
-
-
-	format_jq_properties_filter() {
-		printf "%s: .%s" "${1}" "${1}" ;
-	}
-
-	# Edit this to add, remove or rearrange properties as desired.
-	extra_properties="group
-path
-status
-command
-start" ;
-	# `id: .id` has to be present.
-	tasks="$(pueue status -j | jq -j "[.tasks | to_entries[] | [.value] | .[] | { id: .id, $(format_lines "${extra_properties}" ", " format_jq_properties_filter) }]")" ;
-	if test "${#}" -eq 0 ; then
-		selected_ids="$(print_ids "$(offer_options "${tasks}" "${extra_properties}")")" ;
-		if ! test -z "${selected_ids}" ; then
-			printf "Selections %s:\n%s\nInput subcommand and arguments: " "$(generate_header "${extra_properties}")" "$(print_selected "${extra_properties}" "${tasks}" "${selected_ids}")" ;
-			read -r subcommand ;
-			# Unquoted `${subcommand}` and `${selected_ids}` on purpose to cause word splitting.
-			pueue ${subcommand} ${selected_ids} ;
-		fi ;
-	else
-		selected_ids="$(print_ids "$(offer_options "${tasks}" "${extra_properties}" "${@}")")" ;
-		if ! test -z "${selected_ids}" ; then
-			# Unquoted `${selected_ids}` on purpose to cause word splitting.
-			pueue "${@}" ${selected_ids} ;
-		fi ;
-	fi ;
-}
-
-pr() {
-	pw restart -ik ;
-}
-
-pk() {
-	pw kill ;
-}
-
-```
-
-Then save the following script somewhere in your `$PATH` as `pueue_log` and set the executable bit for it (e.g., if it's saved as `~/.local/bin/pueue_log`, run `chmod +x ~/.local/bin/pueue_log`):
+To install, save the following function in a script sourced by your shell, such as `~/.profile`, `~/.bash_profile`, `~/.login`, etc.:
 
 ```shell
-#!/bin/sh
-# This expects the character after `\(.id)` in `offer_options()` to be a comma.
-pueue log "${1%%,*}" ;
+pf() {
+  set -f
+  local PUEUE_TASKS="pueue status --json | jq -c '.tasks' | jq -r '.[] | \"\(.id | tostring | (\" \" * (2 - length)) + .) | \(.group) | \(.path[-15:]) | \(.status) | \(.command[-15:]) | \(.start[:19])\"'"
+  local header="p:pause | s:start | r:restart | k:kill | l:log | f:reload"
+
+local bind="\
+ctrl-p:execute-silent(echo {} | cut -d'|' -f1 | xargs pueue pause > /dev/null)+reload^$PUEUE_TASKS^,\
+ctrl-s:execute-silent(echo {} | cut -d'|' -f1 | xargs pueue start > /dev/null)+reload^$PUEUE_TASKS^,\
+ctrl-r:execute-silent(echo {} | cut -d'|' -f1 | xargs pueue restart -ik > /dev/null)+reload^$PUEUE_TASKS^,\
+ctrl-k:execute-silent(echo {} | cut -d'|' -f1 | xargs pueue kill > /dev/null)+reload^$PUEUE_TASKS^,\
+ctrl-l:execute-silent(echo {} | cut -d'|' -f1 | xargs pueue log | less > /dev/tty),\
+ctrl-f:reload^$PUEUE_TASKS^\
+"
+
+  echo $PUEUE_TASKS | sh | fzf --header "${header}" -m \
+    --preview="echo {} | cut -d'|' -f1 | xargs pueue log | bat -l log --style=rule,numbers --color=always -r ':200'" \
+    --bind="$bind"
+  set +f
+}
 ```
 
-After restarting your shell, you can then invoke the `pw`, `pr` or `pk` functions to activate the interactive fuzzy-finder. Navigation is done with the <kbd>↑</kbd> and <kbd>↓</kbd> arrow keys, selection toggling with <kbd>Tab ↹</kbd>, and selection confirmation with <kbd>↵ Return</kbd>.
+After restarting your shell, you can then invoke `pf` (stands for `pueue fuzzy`) to activate the interactive fuzzy-finder. 
+You'll see a hint about hotkeys. For example, `p:pause | s:start | f:reload`. Means, press `Ctrl + p` to pause a task, `Ctrl + s` to start the task, `Ctrl + f` to force reload status of all tasks in a view from `pueue`. When you starting/pausing/restarting/killing a task, the view will be automatically reloaded to show an actual status and logs. You can change `fzf` appearance, examples can be found in `fzf` docs.
+
+Sometimes after viewing logs with `Ctrl + l`, and exiting from `less` afterwards, terminal can have unexpected characters in it instead of `fzf` view. Try to increase/decrease terminal window to force it to redraw. After that everything will look correctly again. 
 
 ## Logs
 
