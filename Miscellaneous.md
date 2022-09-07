@@ -94,7 +94,7 @@ pueue status --json | jq -c '.tasks' | pueue format-status
 ```
 
 #### Summarising `pueue status` job states
-<img width="442" alt="image" src="https://user-images.githubusercontent.com/46775/188873271-57621e22-606b-43fa-a418-eb7dc8a5c12a.png">
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/46775/188875191-68dc02b0-bd28-4c6e-8b85-9ba3c610a798.png">
 
 This is a script for [`jq`](https://stedolan.github.io/jq/), the command-line JSON processor, to output a short summary of your pueue queues. Save it somewhere (I put mine in `~/.config/pueue/pueue_status.jq`), then use:
 
