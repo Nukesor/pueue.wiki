@@ -255,9 +255,9 @@ to_entries
     | (.value.output|split("\n")[-2:]|join(" ")) as $last_two
     | (
         $last_two
-        | gsub("\\.{8} ";"\u2026")
-        | gsub(",[.,]{7} ";"\u223F")
-        | sub("(?<e>[\u2026\u223F]+)";"\(.e) ")
+        | gsub("\\.{8} ";"\u2026")    # ........ -> U+2026 HORIZONTAL ELLIPSIS
+        | gsub(",[.,]{7} ";"\u223F")  # ,,,,.... -> U+223F SINE WAVE
+        | sub("(?<e>[\u2026\u223F]+)";"\(.e) ")  # keep the last space
     ) as $shortened
     | "\(.value.task.id): \($task_label): \($shortened)"
 )
