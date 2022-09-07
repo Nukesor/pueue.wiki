@@ -200,6 +200,72 @@ You'll see a hint about hotkeys. For example, `p:pause | s:start | f:reload`. Me
 
 Sometimes after viewing logs with `Ctrl + l`, and exiting from `less` afterwards, terminal can have unexpected characters in it instead of `fzf` view. Try to increase/decrease terminal window to force it to redraw. After that everything will look correctly again. 
 
+#### Single-line summaries for wget jobs
+<img width="582" alt="image" src="https://user-images.githubusercontent.com/46775/188884541-edc802f5-b782-4125-af87-5ffb098fff44.png">
+
+When not in interactive mode, wget uses a verbose *dot* output format; you can explicitly choose this format to alter how much data a dot represents:
+
+```
+$ wget https://www.example.com/sample_file.zip -q --show-progress --progress=dot:mega
+Resolving www.example.com (www.example.com)... 233.252.0.127
+Connecting to www.example.com (www.example.com)|233.252.0.127|:80... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 222882919 (213M) [application/zip]
+
+     0K ........ ........ ........ ........ ........ ........  1% 40.4K 88m33s
+  3072K ........ ........ ........ ........ ........ ........  2% 39.9K 87m50s
+  6144K ........ ........ ........ ........ ........ ........  4% 39.9K 86m45s
+  9216K ........ ........ ........ ........ ........ ...
+```
+
+When resuming, the same format uses commas to denote the skipped part:
+
+```
+        [ skipping 215040K ]
+215040K ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,..... ........
+```
+
+This format can be summarised quite nicely, using `pueue log -j` and the following `jq` script, taking the last two lines of the output and replacing consecutive dots with elipsis (`…`) characters, and commas with a sinus character (`∿`), for a very readable per-job status board:
+
+```jq
+# for use with pueue log --json
+# Usage: pueue log -j | jq -r --arg group [groupname] -f [path to this file]
+# where 'groupname' is the pueue task group that outputs wget download logs
+# if omitted, defaults to "download"
+
+# ANSI color functions
+def _ansi_bright($c): tostring | "\u001b[\($c);1m\(.)\u001b[0m";
+def red:    _ansi_bright(31);
+def green:  _ansi_bright(32);
+
+to_entries
+| map(
+    select(
+        .value.task.group==($ARGS.group // "download")
+        and .value.task.status!="Queued"
+        and .value.task.status!={"Done": "Success"}
+    )
+    | (
+        if .value.task.status=="Running" then
+            "\(.value.task.label)" | green
+        else
+            "\(.value.task.label)" | red
+        end
+    ) as $task_label
+    | (.value.output|split("\n")[-2:]|join(" ")) as $last_two
+    | (
+        $last_two
+        | gsub("\\.{8} ";"\u2026")
+        | gsub(",[.,]{7} ";"\u223F")
+        | sub("(?<e>[\u2026\u223F]+)";"\(.e) ")
+    ) as $shortened
+    | "\(.value.task.id): \($task_label): \($shortened)"
+)
+| join("\n")
+```
+
+
+
 ## Logs
 
 All logs can be found in `${pueue_directory}/logs`.
