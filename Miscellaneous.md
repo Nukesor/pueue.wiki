@@ -140,7 +140,7 @@ def white:  _ansi_bright(37);
             elif $serr then
                 "Failed to spawn" | red
             elif $result == "DependencyFailed" then
-                "Dependency Failed" | red
+                "Dependency failed" | red
             else
                 $result | green
             end
