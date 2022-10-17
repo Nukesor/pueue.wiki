@@ -171,8 +171,8 @@ This representation is leaked to the called commands via two environment variabl
 Pueue doesn't have any real worker pools per se, but introduced this concept to allows users to map Pueue's internal group and "pool" representation to external resources:
 
 ```
-pueue group -a cluster_1
-pueue group -a cluster_2
+pueue group add cluster_1
+pueue group add cluster_2
 
 pueue parallel 2 -g cluster_1
 pueue parallel 1 -g cluster_2
