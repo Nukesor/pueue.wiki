@@ -132,8 +132,8 @@ def white:  _ansi_bright(37);
         ?// $status
         | if $done then 
             $done as
-                {Failed: $ferr}
-            ?// {FailedToSpawn: $serr}
+                {FailedToSpawn: $serr}
+            ?// {Failed: $ferr}
             ?// $result
             | if $ferr then
                 "Failed" | red
