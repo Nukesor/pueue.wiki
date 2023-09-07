@@ -118,51 +118,46 @@ def yellow: _ansi_bright(33);
 def cyan:   _ansi_bright(36);
 def white:  _ansi_bright(37);
 
-# Main filter
-.tasks
-| to_entries
-| map({
-    "status": (
-        # turn the status structure into a string with ANSI color applied
-        # this uses destructuring with the ?// alternatives operator
-        # (requires jq 1.6 or newer)
-        .value.status as 
-            {Done: $done}
-        ?// {Stashed: {enqueue_at: $enq}}
-        ?// $status
-        | if $done then 
-            $done as
-                {FailedToSpawn: $serr}
-            ?// {Failed: $ferr}
-            ?// $result
-            | if $ferr then
-                "Failed" | red
-            elif $serr then
-                "Failed to spawn" | red
-            elif $result == "DependencyFailed" then
-                "Dependency failed" | red
-            else
-                $result | green
-            end
-        elif $status == "Running" then
-            "Running" | green
-        elif ($status == "Paused" or $status == "Locked") then
-            $status | white
-        elif $status then
-            $status | yellow
-        else  # {Stashed: {enque_at: ...}}, but $enq can be null
-            "Stashed" | yellow
+def styled_status:
+    # turn the status structure into a string with ANSI color applied
+    # this uses destructuring with the ?// alternatives operator
+    # (requires jq 1.6 or newer)
+    . as
+        {Done: $done}
+    ?// {Stashed: {enqueue_at: $enq}}
+    ?// $status
+    | if $done then
+        $done as
+            {FailedToSpawn: $serr}
+        ?// {Failed: $ferr}
+        ?// $result
+        | if $ferr then
+            "Failed" | red
+        elif $serr then
+            "Failed to spawn" | red
+        elif $result == "DependencyFailed" then
+            "Dependency failed" | red
+        else
+            $result | green
         end
-    ),
-    "group": .value.group | cyan
-})
-| group_by(.)
-| map({"group": .[0].group, "status": .[0].status, "count": length})
-| group_by(.group)
-| map(
-    (map("  \(.status): \(.count)") | join("\n")) as $result
+    elif $status == "Running" then
+        "Running" | green
+    elif ($status == "Paused" or $status == "Locked") then
+        $status | white
+    elif $status then
+        $status | yellow
+    else  # {Stashed: {enque_at: ...}}, but $enq can be null
+        "Stashed" | yellow
+    end;
+
+# Main filter
+[.tasks[] | {"status": .status | styled_status, "group": .group | cyan}]
+| [group_by(.)[] | {"group": .[0].group, "status": .[0].status, "count": length}]
+| [
+    group_by(.group)[]
+    | (map("  \(.status): \(.count)") | join("\n")) as $result
     | "\(.[0].group): \(map(.count) | add) tasks\n\($result)"
-)
+]
 | join("\n\n")
 ```
 
