@@ -128,8 +128,7 @@ def styled_status:
     ?// $status
     | if $done then
         $done as
-            {FailedToSpawn: $serr}
-        ?// {Failed: $ferr}
+            {FailedToSpawn: $serr, Failed: $ferr}
         ?// $result
         | if $ferr then
             "Failed" | red
