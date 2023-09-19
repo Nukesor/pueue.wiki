@@ -134,12 +134,10 @@ def styled_status:
             "Failed" | red
         elif $serr then
             "Failed to spawn" | red
-        elif $result == "Killed" then
-            "Killed" | red
         elif $result == "DependencyFailed" then
             "Dependency failed" | red
         else
-            $result | green
+            $result | red
         end
     elif $status == "Running" then
         "Running" | green
