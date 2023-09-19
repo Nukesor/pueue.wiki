@@ -136,6 +136,8 @@ def styled_status:
             "Failed to spawn" | red
         elif $result == "DependencyFailed" then
             "Dependency failed" | red
+        elif $result == "Success" then
+            "Success" | green
         else
             $result | red
         end
