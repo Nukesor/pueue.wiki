@@ -10,8 +10,8 @@ This can prevent task constellations, which might choke your system, while at th
 
 The addition and removal of groups is managed with the `group` subcommand.
 
-- New groups can be added with the `-a` flag. For instance, `pueue group -a cpu` will create the `cpu` group.
-- Groups can be removed with the `-r` flag, e.g. `pueue group -r cpu`.
+- New groups can be added with `pueue group add`. For instance, `pueue group add cpu` will create the `cpu` group.
+- Groups can be removed with `pueue group remove`. `pueue group remove cpu`.
 - Show all existing groups by calling `group` without any parameters, i.e. `pueue group`.
 
 ### Add tasks to a group
