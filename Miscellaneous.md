@@ -234,28 +234,28 @@ def _ansi_bright($c): tostring | "\u001b[\($c);1m\(.)\u001b[0m";
 def red:    _ansi_bright(31);
 def green:  _ansi_bright(32);
 
-to_entries
-| map(
-    select(
-        .value.task.group==($ARGS.group // "download")
-        and .value.task.status!="Queued"
-        and .value.task.status!={"Done": "Success"}
+[
+    .[]
+    | select(
+        .task.group==($ARGS.group // "download")
+        and .task.status!="Queued"
+        and .task.status!={"Done": "Success"}
     )
     | (
-        if .value.task.status=="Running" then
-            "\(.value.task.label)" | green
-        else
-            "\(.value.task.label)" | red
+        if .task.status=="Running"
+            then ("\(.task.label)" | green)
+            else ("\(.task.label)" | red)
         end
     ) as $task_label
-    | (.value.output|split("\n")[-2:]|join(" ")) as $last_two
     | (
-        $last_two
-        | gsub("\\.{8} ";"\u2026")    # ........ -> U+2026 HORIZONTAL ELLIPSIS
-        | gsub(",[.,]{7} ";"\u223F")  # ,,,,.... -> U+223F SINE WAVE
-        | sub("(?<e>[\u2026\u223F]+)";"\(.e) ")  # keep the last space
+        .output
+        | split("\n")[-2:]
+        | join(" ")
+        | gsub("\\.{8} "; "\u2026")               # ........ -> U+2026 HORIZONTAL ELLIPSIS
+        | gsub(",[.,]{7} "; "\u223F")             # ,,,,.... -> U+223F SINE WAVE
+        | sub("(?<e>[\u2026\u223F]+)"; "\(.e) ")  # keep the last space
     ) as $shortened
-    | "\(.value.task.id): \($task_label): \($shortened)"
+    | "\(.task.id): \($task_label): \($shortened)"
 )
 | join("\n")
 ```
