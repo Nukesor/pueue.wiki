@@ -41,8 +41,9 @@ If you didn't install Pueue with a package manager, follow these instructions fi
 
 Then, regardless of how you installed Pueue, run:
 
-1. `systemctl --user start pueued.service`, to start the `pueued` service;
-2. `systemctl --user enable pueued.service`, to run the `pueued` service at system startup;
+1. `systemctl --user start pueued`, to start the `pueued` service;
+2. `systemctl --user enable pueued`, to run the `pueued` service at system startup;
+3. `systemctl --user status pueued`, to ensure it is **active (running)**.
 
 ## How to use the client
 
