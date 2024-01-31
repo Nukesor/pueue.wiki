@@ -36,8 +36,9 @@ Systemd user services allow every user to start/enable their own session on Linu
 If you didn't install Pueue with a package manager, follow these instructions first:
 
 1. download `pueued.service` from the GitHub Releases page;
-2. place `pueued.service` in `/etc/systemd/user/` or `~/.config/systemd/user/`;
-3. make sure the `pueued` binary is placed at `/usr/bin`, which is where `pueued.service` expects is to be.
+2. place `pueued.service` in `/etc/systemd/user/`;
+3. run `chmod +x pueue` and `chmod +x pueued` to ensure these binaries can be executed;
+3. make sure the `pueued` binary is placed at `/usr/bin/`, which is where `pueued.service` expects is to be.
 
 Then, regardless of how you installed Pueue, run:
 
