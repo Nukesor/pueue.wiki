@@ -6,6 +6,8 @@ The default configuration file of Pueue is located in one of these directories r
 
 A default configuration file will be generated when starting `pueued` for the first time.
 You can also force pueue to use a specific configuration file with the `-c` flag for both the daemon and the client.
+Alternatively, you can set the `PUEUE_CONFIG_PATH` environment variable. 
+Please note that using the command line option will overwrite the environment variable.
 
 Most config values can just be omitted and Pueue will pick the default value.
 
