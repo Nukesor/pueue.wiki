@@ -32,8 +32,8 @@ The client will also use the `daemon_cert`, to verify the identity of the daemon
 The `pueue` client will only connect to a `pueued` daemon, which serves the known certificate.
 That's why your client configuration must point to a copy of your server's `daemon.cert`.
 
-
 ## Forwarding via SSH
+
 ### Port forwarding
 
 For port this looks like this:
@@ -51,4 +51,3 @@ Unix-socket to unix-socket is of course also possible:
 ```bash
 ssh -L /tmp/local.socket:/home/$REMOTE_USER/.local/share/pueue/pueue_$REMOTE_USER.sock $REMOTE_USER@yourhost
 ```
-Just connect via `pueue -u /tmp/local_socket status`.
