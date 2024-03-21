@@ -6,6 +6,8 @@ Usually, something like this ends with 10+ open terminals/tmux sessions and an o
 Another scenario might be, that you want to re-encode 10 movies and each re-encode takes 10+ hours.
 Creating a chained command with `&&`s isn't ergonomic at all and running that many re-encodes in parallel will break your CPU.
 
+If these sound familiar, Pueue might be something for you :).
+
 Pueue is specifically designed for these situations.\
 You can schedule your task and continue on the same shell without waiting.
 You can specify how many tasks should run in parallel and group tasks to maximize system resource utilization.\
