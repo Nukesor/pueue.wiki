@@ -38,7 +38,7 @@ If you didn't install Pueue with a package manager, follow these instructions fi
 1. Download `pueued.service` from the GitHub Releases page.
 1. Place `pueued.service` in `/etc/systemd/user/` or `~/.config/systemd/user/`.
 1. Run `chmod +x pueue` and `chmod +x pueued` to ensure these binaries can be executed.
-1. Make sure the `pueued` binary is placed at `/usr/bin/`, which is where `pueued.service` expects is to be.
+1. Make sure the `pueued` binary is placed at `/usr/bin/`, which is where `pueued.service` expects it to be.
 
 Then, regardless of how you installed Pueue, run:
 
