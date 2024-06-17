@@ -76,8 +76,6 @@ When calling pueue commands in a script, you might need to sleep for a short amo
 The pueue server processes requests asynchronously, whilst the TaskManager runs it's own update loop with a small sleep.
 (The TaskManager handles everything related to starting, stopping and communicating with processes.)
 
-A sleep in scripts will probably become irrelevant, as soon as this bug in rust-lang is fixed: [issue](https://github.com/rust-lang/rust/issues/39364)
-
 ### JSON Support
 
 The Pueue client `status` and `log` commands support JSON output with the `-j` flag.
