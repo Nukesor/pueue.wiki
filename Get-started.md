@@ -161,7 +161,7 @@ It is not advised to use it unless you know what you're doing.
 
 ### Environment variables
 
-Pueue preserves the current environment variables when calling `pueue add -- some_task```.
+Pueue preserves the current environment variables when calling `pueue add -- some_task`.
 This ensures, that the command behaves as close as possible to executing it in the shell right now and then.
 
 ### Load Balancing
