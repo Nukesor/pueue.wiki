@@ -77,6 +77,7 @@ The paths might differ for your Linux distribution, so please double-check those
 
 ## Scripting
 
+(This section is no longer necessary with version 4.0.0).
 When calling pueue commands in a script, you might need to sleep for a short amount of time for now.
 The pueue server processes requests asynchronously, whilst the TaskManager runs it's own update loop with a small sleep.
 (The TaskManager handles everything related to starting, stopping and communicating with processes.)
