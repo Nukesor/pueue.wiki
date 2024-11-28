@@ -10,4 +10,4 @@ Check out the different sections:
 - [Common Pitfalls and Debugging](https://github.com/Nukesor/pueue/wiki/Common-Pitfalls-and-Debugging)
 - [Groups](https://github.com/Nukesor/pueue/wiki/Groups)
 - [Connect to remote](https://github.com/Nukesor/pueue/wiki/Connect-to-remote)
-- [Miscellaneous](https://github.com/Nukesor/pueue/wiki/Miscellaneous)
+- [Advanced Usage](https://github.com/Nukesor/pueue/wiki/Advanced-Usage)
