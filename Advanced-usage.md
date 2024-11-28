@@ -57,7 +57,7 @@ callback: |
     "Task {{ id }}
     Command: {{ command }}
     Path: {{ path }}
-    Finished with status '{{ result }}'
+    Finished with status '{{ result }}'"
 ```
 ```
 
