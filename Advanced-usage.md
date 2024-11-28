@@ -52,7 +52,13 @@ callback: "osascript -e 'display notification \"Finished with status {{ result }
 Depending on how complex your callback becomes it might make sense to put into an external file:
 
 ```yaml
-callback: '/path/to/callback "{{id}}" "{{command}}" "{{path}}" "{{result}}" "{{group}}" "{{start}}" "{{end}}"'
+callback: |
+    notify-send \
+    "Task {{ id }}
+    Command: {{ command }}
+    Path: {{ path }}
+    Finished with status '{{ result }}'
+```
 ```
 
 Make sure to restart the daemon after you make changes to `pueue.yml`.
