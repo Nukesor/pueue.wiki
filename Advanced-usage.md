@@ -59,7 +59,6 @@ callback: |
     Path: {{ path }}
     Finished with status '{{ result }}'"
 ```
-```
 
 Make sure to restart the daemon after you make changes to `pueue.yml`.
 
