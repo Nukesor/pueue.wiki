@@ -42,6 +42,9 @@ daemon:
   callback_log_lines: 10
   groups:
     default: 1
+  shell_command: ["zsh", "-c", "{{ pueue_command_string }}"]
+  env_vars:
+    BASH_ENV: "$HOME/.config/shell_aliases"
 ```
 
 ### Shared
@@ -78,6 +81,9 @@ daemon:
 - `callback_log_lines` The amount of stdout/stderr lines that are available in the callback. 
 - `groups` This is a list of the groups with their amount of allowed parallel tasks.
     It's advised to not manipulate this manually, but rather use the `group` subcommand to create and remove groups and the `parallel` subcommand to change any parallelism settings.
+- `shell_command`: This can be used to run commands in a custom shell. Any occurence of `{{ pueue_command_string }}` in one of the parameters will be expanded to the task's.
+  This feature can lead to unexpected behavior as other shells might behave differently. Use at your own risk.
+- `env-vars` (Dictionary): These variables will be injected into all tasks.
 
 
 ### Profiles
