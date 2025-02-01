@@ -93,13 +93,19 @@ For instance, you can look at specific logs like this:\
 
 This also works with your shell's range parameter, e.g., `pueue log {0..3} 15 19`.
 
-### Parallel tasks
+### Parallel Tasks
 
 By default, pueue only executes a single task at a time.
 This can be changed in the configuration file, but also on-demand during runtime.
 Just use the `parallel` subcommand, e.g., `pueue parallel 3`.
 Now there'll always be up to three tasks running in parallel.
 
+### Stashed Tasks
+
+Tasks may be stashed when adding tasks, while they're queued via the `stash` subcommand or when restarting tasks.
+
+A `Stashed` task won't be automatically enqueued, which might be useful when you know that you have to execute a command, but not yet.
+`Stashed` can be normally enqueued via the `enqueue` subcommand or they can be immediately started via `start $task_id`.
 
 ### Dependencies
 
