@@ -104,7 +104,7 @@ Now there'll always be up to three tasks running in parallel.
 
 Tasks may be stashed when adding tasks, while they're queued via the `stash` subcommand or when restarting tasks.
 
-A `Stashed` task won't be automatically enqueued, which might be useful when you know that you have to execute a command, but not yet.
+A `Stashed` task is **not** `Queued` and will thereby **not** be automatically started, which might be useful when you know that you have to execute a command, but don't want it to run just yet.
 `Stashed` can be normally enqueued via the `enqueue` subcommand or they can be immediately started via `start $task_id`.
 
 ### Dependencies
