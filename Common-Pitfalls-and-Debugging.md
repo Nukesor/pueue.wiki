@@ -57,9 +57,9 @@ Don't use Pueue for commands that won't work in a non-visual environment.
 
 ## Windows quirks
 
-Due design differences between Windows and Linux, `pueued --daemonize` may not work as expected on Windows, including but not limited to the following quirks.
+Due design differences between Windows and Linux, `pueued --daemonize`* may not work as expected on Windows, including but not limited to the following quirks.
 
-- The daemon may still exit if you close the terminal. (Fixed in 4.0+)
-- If `pueue follow` in the same shell where `pueued` is spawned, then <kbd>Ctrl</kbd>+<kbd>C</kbd> may also shut down the daemon. (Fixed in 4.0+)
+- The daemon may still exit if you close the terminal.*
+- If `pueue follow` in the same shell where `pueued` is spawned, then <kbd>Ctrl</kbd>+<kbd>C</kbd> may also shut down the daemon.*
 
-There are discussions / workarounds in [#344](https://github.com/Nukesor/pueue/issues/344), and implementation is welcomed.
+\* These are fixed in 4.0+ See [#344](https://github.com/Nukesor/pueue/issues/344) for more info.
