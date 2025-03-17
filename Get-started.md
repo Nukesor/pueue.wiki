@@ -60,7 +60,7 @@ The following commands exist on `pueued`:
 
 Changing the startup type (automatic, manual, disabled) can be done from `services.msc`.
 
-If you do not wish to use the service functionality, in 4.0+ ``-d`/`--daemonize` mode has been fixed. This means you can also use any other Windows autostart functionality with daemon mode, such as the task scheduler or autostart shortcuts.
+If you do not wish to use the service functionality, in 4.0+ `-d`/`--daemonize` mode has been fixed. This means you can also use any other Windows autostart functionality with daemon mode, such as the task scheduler or autostart shortcuts.
 
 ## How to use the client
 
