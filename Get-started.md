@@ -52,11 +52,11 @@ In 4.0+, pueued has built in support for Windows services.
 
 The following commands exist on pueued:
 
-`pueued service install` - Run this in an admin shell to install the service. The service is set to autostart on installation, however it is not automatically started the first time. To start it after installation, see the below `start` command. The path to `pueued` is hardcoded. If you wish to move the binary, please first uninstall, move the binary, then reinstall the service. 
-`pueued service uninstall` - Uninstall the Windows service. 
-`pueued service start` - Start the service. 
-`pueued service stop` - Stop the service. 
-`pueued service run` - This command is internal and should never be used. 
+* `pueued service install` - Run this in an admin shell to install the service. The service is set to autostart on installation, however it is not automatically started the first time. To start it after installation, see the below `start` command. The path to `pueued` is hardcoded. If you wish to move the binary, please first uninstall, move the binary, then reinstall the service.
+* `pueued service uninstall` - Uninstall the Windows service.
+* `pueued service start` - Start the service.
+* `pueued service stop` - Stop the service.
+* `pueued service run` - This command is internal and should never be used.
 
 Starting and stopping, as well as changing the startup type, may also be done manually from `services.msc`
 
