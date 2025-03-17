@@ -56,7 +56,6 @@ The following commands exist on `pueued`. All of them must be run with administr
 * `pueued service uninstall` - Uninstall the Windows service.
 * `pueued service start` - Start the service. This may also be done manually in `services.msc`.
 * `pueued service stop` - Stop the service. This may also be done manually in `services.msc`.
-* `pueued service run` - This command is internal and should never be used.
 
 Changing the startup type (automatic, manual, disabled) can be done from `services.msc`.
 
