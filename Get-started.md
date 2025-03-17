@@ -52,7 +52,7 @@ In 4.0+, `pueued` has built in support for Windows services.
 
 The following commands exist on `pueued`:
 
-* `pueued [-c config] [-p profile] service install` - Run this in an admin shell to install the service. The service is set to autostart, but it is not yet running after the initial install. To start it after installation, see the below `start` command. The path to `pueued` is hardcoded. If you wish to move the binary, please first uninstall, move the binary, then reinstall the service. `-c` and `-p`, if provided, will be used in daemon startup.
+* `pueued [-c config] [-p profile] service install` - Run this in an admin shell to install the service. The service is set to autostart, but it is not yet running after the initial install. To start it after installation, see the below `start` command. The path to `pueued` is hardcoded. If you wish to move the binary, please first uninstall, move the binary, then reinstall the service. `-c`/`-p`, if provided, will be used in daemon startup.\*
 * `pueued service uninstall` - Uninstall the Windows service.
 * `pueued service start` - Start the service. This may also be done manually in `services.msc`.
 * `pueued service stop` - Stop the service. This may also be done manually in `services.msc`.
@@ -63,6 +63,8 @@ Changing the startup type (automatic, manual, disabled) can be done from `servic
 For the Windows service, please also note that it [currently only supports 1 user per computer](https://github.com/Nukesor/pueue/issues/574). It does not support multiple users being logged in at the same time.
 
 If you do not wish to use the service functionality, in 4.0+ `-d`/`--daemonize` mode has been fixed. This means you can also use any other Windows autostart functionality with daemon mode, such as the task scheduler or autostart shortcuts.
+
+\* Due to a bug, these are not yet working properly. Please avoid using them for the moment until fixed
 
 ## How to use the client
 
