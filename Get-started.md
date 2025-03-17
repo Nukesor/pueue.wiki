@@ -64,7 +64,7 @@ For the Windows service, please also note that it [currently only supports 1 use
 
 If you do not wish to use the service functionality, in 4.0+ `-d`/`--daemonize` mode has been fixed. This means you can also use any other Windows autostart functionality with daemon mode, such as the task scheduler or autostart shortcuts.
 
-\* Due to a bug, these are not yet working properly. Please avoid using them for the moment until fixed
+\* Due to a bug, these are not yet working properly. Please avoid using them for the moment until fixed. See [#630](https://github.com/Nukesor/pueue/pull/630)
 
 ## How to use the client
 
