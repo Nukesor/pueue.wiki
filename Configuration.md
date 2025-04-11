@@ -35,13 +35,10 @@ client:
   status_datetime_format: "%Y-%m-%d\n%H:%M:%S"
 
 daemon:
-  default_parallel_tasks: 1
   pause_group_on_failure: false
   pause_all_on_failure: false
   callback: "\"Task {{ id }}\nCommand: {{ command }}\nPath: {{ path }}\nFinished with status '{{ result }}'\""
   callback_log_lines: 10
-  groups:
-    default: 1
   shell_command: ["zsh", "-c", "{{ pueue_command_string }}"]
   env_vars:
     BASH_ENV: "$HOME/.config/shell_aliases"
@@ -79,8 +76,6 @@ daemon:
 - `pause_all_on_failure` If set to `true`, on task failure, the daemon pauses all queued tasks in all groups. Already running tasks will continue.
 - `callback` The command that will be called after a task finishes. Can be parameterized
 - `callback_log_lines` The amount of stdout/stderr lines that are available in the callback. 
-- `groups` This is a list of the groups with their amount of allowed parallel tasks.
-    It's advised to not manipulate this manually, but rather use the `group` subcommand to create and remove groups and the `parallel` subcommand to change any parallelism settings.
 - `shell_command`: This can be used to run commands in a custom shell. Any occurence of `{{ pueue_command_string }}` in one of the parameters will be expanded to the task's.
   This feature can lead to unexpected behavior as other shells might behave differently. Use at your own risk.
 - `env-vars` (Dictionary): These variables will be injected into all tasks.
