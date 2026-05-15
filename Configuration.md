@@ -30,7 +30,7 @@ client:
   show_confirmation_questions: false
   show_expanded_aliases: false
   dark_mode: false
-  max_status_height: null
+  max_status_lines: null
   status_time_format: "%H:%M:%S"
   status_datetime_format: "%Y-%m-%d\n%H:%M:%S"
 
@@ -64,7 +64,7 @@ daemon:
 - `show_confirmation_questions` The client will print warnings that require confirmation for different critical commands.
 - `show_expanded_aliases` Determines, whether the original command or the command after expanding any aliases in the `pueue_aliases` file will be shown when calling `pueue status`.
 - `dark_mode` Switch to dark colors instead of standard colors in the command output. This option can be helpful in non-standard terminal themes.
-- `max_status_height` [int|null] If a number X is given, all table rows in the `status` subcommand, which have more than X lines will be truncated.
+- `max_status_lines` [int|null] If a number X is given, all table rows in the `status` subcommand, which have more than X lines will be truncated.
 - `status_time_format` The time format string that should be used in `pueue status`.
     Check [this page for formatting syntax](https://docs.rs/chrono/0.4.19/chrono/format/strftime/index.html)
 - `status_datetime_format` The datetime format string that will be used in `pueue status`.
